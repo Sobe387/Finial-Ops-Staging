@@ -167,9 +167,9 @@
     const BOARD_META_ID = 'default';
     const ENABLE_STAFF_NOTIFICATIONS = true;
     const ENABLE_STAFF_CHAT = true;
-    const ENABLE_DEVICE_PUSH = false;
+    const ENABLE_DEVICE_PUSH = true;
     const ENABLE_SECURE_STAFF_WRITES = true;
-    const PUSH_VAPID_PUBLIC_KEY = '';
+    const PUSH_VAPID_PUBLIC_KEY = 'BJO4jjo6OUUkkD2zRRFo3QwhyT-BxAl3T6fnebhQiRhpsNPJzGd7nVtvDA-ZN6LK4YBxDjhwB7qM6_hXhCxdZWc';
     const STORAGE_KEY = 'finial_ops_staging_board_v3';
     const DEVICE_USER_KEY = 'finial_ops_staging_device_user_v1';
     const USER_LINKS_STORAGE_KEY = 'finial_ops_staging_user_links_v1';
@@ -938,7 +938,7 @@
         <label class="block text-xs font-bold" for="chatSpaceName">Space name</label>
         <input id="chatSpaceName" maxlength="60" class="w-full rounded-lg border p-2 text-sm" />
         <label class="block text-xs font-bold" for="chatSpaceEmoji">Emoji</label>
-        <input id="chatSpaceEmoji" maxlength="32" value="💬" class="w-full rounded-lg border p-2 text-sm" />
+        <input id="chatSpaceEmoji" maxlength="32" value="ðŸ’¬" class="w-full rounded-lg border p-2 text-sm" />
         <p class="text-xs font-bold">Automatic updates (optional)</p>
         <label class="block text-sm"><input id="chatCreateRoomLinked" type="checkbox" /> Link room board</label>
         <label class="block text-sm"><input id="chatCreateMaintLinked" type="checkbox" /> Link maintenance</label>
@@ -1006,7 +1006,7 @@
       const selected = chatConversations.find(conversation => conversation.id === chatSelectedId);
       if (!ENABLE_STAFF_CHAT || isLocked || !isSuperuser() || selected?.kind !== 'space') return;
       const generation = chatGeneration, conversationId = chatSelectedId;
-      openModal('<p id="chatActivityLoading" class="text-sm">Loading activity settings…</p>');
+      openModal('<p id="chatActivityLoading" class="text-sm">Loading activity settingsâ€¦</p>');
       const loading = document.getElementById('chatActivityLoading');
       try {
         const { data, error } = await initStaffAuthClient().from('chat_activity_settings').select('*').eq('conversation_id', conversationId).maybeSingle();
@@ -2075,12 +2075,12 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       const username = normalizeStaffUsername(usernameInput?.value);
       const password = passwordInput?.value || '';
       const button = document.getElementById('staffUsernameLoginButton');
-      if (!username) { setStaffAuthNotice('Enter a valid username (3–32 letters, numbers, dots, underscores, or hyphens).'); return; }
+      if (!username) { setStaffAuthNotice('Enter a valid username (3â€“32 letters, numbers, dots, underscores, or hyphens).'); return; }
       if (!password) { setStaffAuthNotice('Enter your password.'); return; }
       if (!client) { setStaffAuthNotice('Supabase authentication is unavailable.'); return; }
 
       button.disabled = true;
-      setStaffAuthNotice('Signing in…', 'info');
+      setStaffAuthNotice('Signing inâ€¦', 'info');
       try {
         const previousSessionError = await clearStaffAuthSession();
         if (previousSessionError) throw new Error(`Could not clear the previous staff session: ${previousSessionError.message}`);
@@ -2137,7 +2137,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       if (password !== (confirmInput?.value || '')) { setStaffAuthNotice('The passwords do not match.'); return; }
 
       button.disabled = true;
-      setStaffAuthNotice('Saving your new password…', 'info');
+      setStaffAuthNotice('Saving your new passwordâ€¦', 'info');
       let passwordChanged = false;
       try {
         await invokeStaffAuthFunction('complete-first-login', { new_password: password });
@@ -2319,7 +2319,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
               <div class="space-y-2 border-t pt-3">
                 <h4 class="text-sm font-bold text-slate-900">Device notifications</h4>
                 <p class="text-xs text-slate-600">Notifications stay on after sign-out and do not show message contents.</p>
-                <p id="devicePushStatus" class="text-xs text-slate-600" role="status">Checking this device…</p>
+                <p id="devicePushStatus" class="text-xs text-slate-600" role="status">Checking this deviceâ€¦</p>
                 <div class="flex gap-2">
                   <button id="enableDevicePushButton" type="button" onclick="enableDevicePush()" class="flex-1 rounded-xl bg-sky-700 py-2 text-xs font-bold text-white disabled:opacity-40">Enable</button>
                   <button id="disableDevicePushButton" type="button" onclick="disableDevicePush()" class="flex-1 rounded-xl border border-slate-300 py-2 text-xs font-bold disabled:opacity-40">Disable</button>
@@ -2371,7 +2371,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
           owned = result.data === true;
         }
         if (document.getElementById('devicePushStatus') !== status || isLocked) return;
-        status.textContent = Notification.permission === 'denied' ? 'Notifications are blocked in this device’s browser settings.'
+        status.textContent = Notification.permission === 'denied' ? 'Notifications are blocked in this deviceâ€™s browser settings.'
           : owned ? 'Device notifications are enabled for your account.'
           : subscription ? 'This device is not currently registered to your account. Enabling will switch it to you.'
           : 'Device notifications are off on this device.';
@@ -2545,7 +2545,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
             <button type="button" onclick="openExternalLink('${esc(item.url)}')"
               class="w-full py-3 px-4 rounded-xl font-extrabold text-sm shadow-xs flex items-center justify-between transition ${getLinkButtonClasses(item.theme)}">
               <span>${esc(item.label)}</span>
-              <span class="text-xs font-bold opacity-90">↗</span>
+              <span class="text-xs font-bold opacity-90">â†—</span>
             </button>
           `).join('')}
 
@@ -2557,7 +2557,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
                   <button type="button" onclick="openExternalLink('${esc(lnk.url)}')"
                     class="flex-1 py-2.5 px-3.5 rounded-xl font-bold text-xs shadow-xs flex items-center justify-between min-w-0 ${getLinkButtonClasses(lnk.theme)}">
                     <span class="truncate pr-2">${esc(lnk.label)}</span>
-                    <span class="font-bold shrink-0 opacity-80">↗</span>
+                    <span class="font-bold shrink-0 opacity-80">â†—</span>
                   </button>
                   <button type="button" onclick="openEditCustomLinkModal('${lnk.id}')" title="Edit link"
                     class="px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold shrink-0">Edit</button>
@@ -2745,7 +2745,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
           <textarea id="teamHubNoteInput" rows="4" maxlength="1000" placeholder="Add a team-wide note..."
             class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">${esc(state.teamHubNote)}</textarea>
           <div class="space-y-2">
-            <label for="teamHubNoteImageInput" class="block text-xs font-semibold text-slate-700">Add a photo or meme <span class="font-normal text-slate-400">(JPG, PNG, GIF, WebP · up to 5 MB)</span></label>
+            <label for="teamHubNoteImageInput" class="block text-xs font-semibold text-slate-700">Add a photo or meme <span class="font-normal text-slate-400">(JPG, PNG, GIF, WebP Â· up to 5 MB)</span></label>
             <div id="teamHubImagePreview" class="flex justify-center rounded-lg bg-slate-50 p-2 ${imageUrl ? '' : 'hidden'}">
               ${imageUrl ? `<img src="${esc(imageUrl)}" alt="Current Team Hub image" class="max-h-56 max-w-full rounded-lg object-contain" />` : ''}
             </div>
@@ -2968,7 +2968,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       if (ENABLE_STAFF_CHAT && (!client || !currentAuthStaffId)) { showToast('Sign in to save room updates.'); return false; }
       if (!client) return true;
       const { data, error } = await client.from('assignments').update(fields).eq('id', a.id).select('updated_at').maybeSingle();
-      if (error) { syncStatus = 'error'; updateSyncIndicator(); showToast('Save failed — check connection'); return false; }
+      if (error) { syncStatus = 'error'; updateSyncIndicator(); showToast('Save failed â€” check connection'); return false; }
       if (ENABLE_STAFF_CHAT && !data) { syncStatus = 'error'; updateSyncIndicator(); showToast('Room update was not saved; check your access.'); return false; }
       if (data?.updated_at) {
         a.updatedAt = data.updated_at;
@@ -2995,7 +2995,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       noteModalDrafts.clear(); expandedIds.clear();
       if (state.activeTab === 'my_tasks') state.activeTab = 'board';
       persistLocal(); render(); configureViewRealtimeSubscription();
-      showToast('Day cleared — nothing assigned.');
+      showToast('Day cleared â€” nothing assigned.');
     }
 
     async function openStaffModal(userId = null) {
@@ -3008,7 +3008,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
             <h3 class="font-bold text-base">Edit Staff Member</h3>
             <button type="button" onclick="closeModal()" class="text-slate-400 text-xl px-2">&times;</button>
           </div>
-          <p class="py-8 text-center text-sm text-slate-500">Loading account details…</p>
+          <p class="py-8 text-center text-sm text-slate-500">Loading account detailsâ€¦</p>
         `);
         try {
           const result = await invokeStaffAuthFunction('staff-auth-admin', { action: 'get', staff_id: existing.id });
@@ -3027,7 +3027,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       const createLoginChecked = !hasLogin && (!existing || existing.active !== false);
       const accountFields = hasLogin ? `
         <div class="space-y-2 rounded-xl bg-slate-50 border border-slate-200 p-3">
-          <p class="text-[11px] text-slate-600">Username/password login · Passwords are never displayed.</p>
+          <p class="text-[11px] text-slate-600">Username/password login Â· Passwords are never displayed.</p>
           <input id="staffHasAuthLogin" type="hidden" value="true" />
           <div class="grid grid-cols-2 gap-2">
             <input id="staffLoginFirstName" type="text" maxlength="100" value="${esc(authProfile.first_name || '')}" placeholder="First name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs" />
@@ -3080,7 +3080,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
             ${hasLogin ? `
               <label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
                 <input id="staffResetLoginChk" type="checkbox" onchange="toggleStaffResetFields()" class="w-4 h-4 rounded" />
-                <span>Reset this login’s password</span>
+                <span>Reset this loginâ€™s password</span>
               </label>
               <div id="staffResetLoginFields" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3">
                 <input id="staffResetTemporaryPassword" type="password" autocomplete="new-password" placeholder="Temporary password"
@@ -3167,7 +3167,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
         if (!active) { alert('Activate the staff member before creating a login.'); return; }
         const username = normalizeStaffUsername(document.getElementById('staffLoginUsername')?.value);
         const temporaryPassword = document.getElementById('staffLoginTemporaryPassword')?.value || '';
-        if (!username) { alert('Enter a valid username (3–32 letters, numbers, dots, underscores, or hyphens).'); return; }
+        if (!username) { alert('Enter a valid username (3â€“32 letters, numbers, dots, underscores, or hyphens).'); return; }
         if (!isValidStaffPassword(temporaryPassword)) {
           alert('Temporary password must be at least 8 characters and include an uppercase letter, a number, and a special character.');
           return;
@@ -3569,7 +3569,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
         priority: a.priority, vip: a.vip, deep_clean: a.deepClean, full_clean: a.fullClean,
         sheets_changed: a.sheetsChanged, tasks: a.tasks
       });
-      render(); showToast(`${wasNS ? 'Undid N/S' : 'Undid completion'} for Room ${room?.number || ''} — returned to active board.`);
+      render(); showToast(`${wasNS ? 'Undid N/S' : 'Undid completion'} for Room ${room?.number || ''} â€” returned to active board.`);
     }
 
     function undoInspection(assignmentId) {
@@ -3588,7 +3588,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
         inspector_completed: false, inspected_by: '', vi_at: null, status: a.status, vc_at: a.vcAt,
         priority: a.priority, vip: a.vip, deep_clean: a.deepClean, full_clean: a.fullClean
       });
-      render(); showToast(`Inspection undone for Room ${room?.number || ''} — returned to awaiting inspection.`);
+      render(); showToast(`Inspection undone for Room ${room?.number || ''} â€” returned to awaiting inspection.`);
     }
 
     function togglePriority(id) { const a = state.assignments.find(x => x.id === id); if (!a || isRoomCompletedState(a) || !canManageBoardAssignments()) return; a.priority = !a.priority; patchAssignmentRow(a, { priority: a.priority }); render(); }
@@ -3628,7 +3628,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       activeNoteModalAssignmentId = assignmentId;
       openModal(`
         <div class="flex items-center justify-between border-b pb-2">
-          <h3 class="font-bold text-base">Room ${esc(room?.number || '')} — Note</h3>
+          <h3 class="font-bold text-base">Room ${esc(room?.number || '')} â€” Note</h3>
           <button type="button" onclick="cancelNoteModal()" class="text-slate-400 text-xl px-2">&times;</button>
         </div>
         <div class="space-y-2">
@@ -3665,7 +3665,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       const room = getRoom(a.roomId);
       openModal(`
         <div class="flex items-center justify-between border-b pb-2">
-          <h3 class="font-bold text-base">Room ${esc(room?.number || '')} — Add Task</h3>
+          <h3 class="font-bold text-base">Room ${esc(room?.number || '')} â€” Add Task</h3>
           <button type="button" onclick="closeModal()" class="text-slate-400 text-xl px-2">&times;</button>
         </div>
         <div class="space-y-2">
@@ -3834,7 +3834,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
         </div>
         <p class="text-xs text-slate-700">The following room tasks are still unchecked. Do you certify that all of these tasks have been completed?</p>
         <ul class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 space-y-1 text-xs font-semibold text-amber-950">
-          ${unchecked.map(t => `<li>• ${esc(t.text)}</li>`).join('')}
+          ${unchecked.map(t => `<li>â€¢ ${esc(t.text)}</li>`).join('')}
         </ul>
         <div class="flex gap-2 pt-2">
           <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">No, Go Back</button>
@@ -3864,7 +3864,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       const canToggleSheets = !a.fullClean && !isSupport(user) && !isFrontDeskRole(user);
       openModal(`
         <div class="flex items-center justify-between border-b pb-2">
-          <h3 class="font-bold text-base">Room ${esc(room.number)} — Complete Stayover</h3>
+          <h3 class="font-bold text-base">Room ${esc(room.number)} â€” Complete Stayover</h3>
           <button onclick="closeModal()" class="text-slate-400 text-xl px-2">&times;</button>
         </div>
         <p class="text-xs text-slate-600">Add optional notes on what was done, or tap <strong>Complete O/C</strong> directly:</p>
@@ -3901,7 +3901,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       if (!a || !room) return;
       openModal(`
         <div class="flex items-center justify-between border-b pb-2">
-          <h3 class="font-bold text-base">Room ${esc(room.number)} — Late Check-Out (LCO)</h3>
+          <h3 class="font-bold text-base">Room ${esc(room.number)} â€” Late Check-Out (LCO)</h3>
           <button onclick="closeModal()" class="text-slate-400 text-xl px-2">&times;</button>
         </div>
         <p class="text-xs text-slate-600">Select a new check-out time or type a custom time:</p>
@@ -3939,7 +3939,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Room</label>
             <select id="assignRoomSelect" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-              ${sortedRooms.length ? sortedRooms.map(r => `<option value="${r.id}">${esc(r.number)} | ${esc(r.type)}${r.location ? ` | ${esc(r.location)}` : ''}${r.priorityRoom ? ' ★' : ''}</option>`).join('') : '<option value="">No rooms in Master Roster yet</option>'}
+              ${sortedRooms.length ? sortedRooms.map(r => `<option value="${r.id}">${esc(r.number)} | ${esc(r.type)}${r.location ? ` | ${esc(r.location)}` : ''}${r.priorityRoom ? ' â˜…' : ''}</option>`).join('') : '<option value="">No rooms in Master Roster yet</option>'}
             </select>
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -3959,7 +3959,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
           </div>
           <div class="flex flex-wrap gap-4 text-xs font-bold">
             <label class="flex items-center gap-1.5 text-amber-800"><input id="assignVipChk" type="checkbox" class="w-4 h-4 rounded" /><span>VIP</span></label>
-            <label class="flex items-center gap-1.5"><input id="assignPriorityChk" type="checkbox" class="w-4 h-4 rounded" /><span>★ Priority</span></label>
+            <label class="flex items-center gap-1.5"><input id="assignPriorityChk" type="checkbox" class="w-4 h-4 rounded" /><span>â˜… Priority</span></label>
             <label id="assignDeepCleanBox" class="flex items-center gap-1.5"><input id="assignDeepCleanChk" type="checkbox" class="w-4 h-4 rounded" /><span>Deep Clean</span></label>
             <label id="assignFullCleanBox" class="hidden flex items-center gap-1.5 text-purple-700"><input id="assignFullCleanChk" type="checkbox" class="w-4 h-4 rounded" /><span>Full Clean (Stayover)</span></label>
           </div>
@@ -4290,7 +4290,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       if (!canAddItemsToSheet(sheet)) { showToast('On Monday, items can only be added to the new order sheet.'); return; }
       openModal(`
         <div class="flex items-center justify-between border-b pb-2">
-          <h3 class="font-bold text-base">Order Item — Monday, ${esc(sheet.mondayDate)}</h3>
+          <h3 class="font-bold text-base">Order Item â€” Monday, ${esc(sheet.mondayDate)}</h3>
           <button type="button" onclick="closeModal()" class="text-slate-400 text-xl px-2">&times;</button>
         </div>
         <div class="space-y-3">
@@ -4376,7 +4376,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
               </select>
             </div>
           </div>
-          ${item.orderedDate ? `<div class="text-[11px] text-slate-500">Recorded Ordered Date: <strong>${esc(item.orderedDate)}${item.orderedTime ? ` · ${esc(item.orderedTime)}` : ''}</strong></div>` : ''}
+          ${item.orderedDate ? `<div class="text-[11px] text-slate-500">Recorded Ordered Date: <strong>${esc(item.orderedDate)}${item.orderedTime ? ` Â· ${esc(item.orderedTime)}` : ''}</strong></div>` : ''}
         </div>
         <div class="flex gap-2 pt-3 border-t">
           <button type="button" onclick="deleteOrderItem('${item.id}', true)" class="py-2.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold">Delete</button>
@@ -4420,7 +4420,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       const note = getOrderItemNote(item);
       openModal(`
         <div class="flex items-center justify-between border-b pb-2">
-          <h3 class="font-bold text-base">${note ? 'Edit' : 'Add'} Note — ${esc(item.name)}</h3>
+          <h3 class="font-bold text-base">${note ? 'Edit' : 'Add'} Note â€” ${esc(item.name)}</h3>
           <button type="button" onclick="closeModal()" class="text-slate-400 text-xl px-2">&times;</button>
         </div>
         <div class="space-y-2">
@@ -4569,15 +4569,15 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       const items = sortOrderItemsForDisplay(sheet.items || []);
       document.getElementById('printReport').innerHTML = `
         <div class="border-b-2 border-slate-900 pb-2 mb-3">
-          <div><h1 class="text-xl font-bold">Order Sheet — Monday, ${esc(sheet.mondayDate)}</h1><p class="text-xs text-slate-600">Printed ${esc(todayDateString())} · Choose "Save as PDF" in print dialog</p></div>
+          <div><h1 class="text-xl font-bold">Order Sheet â€” Monday, ${esc(sheet.mondayDate)}</h1><p class="text-xs text-slate-600">Printed ${esc(todayDateString())} Â· Choose "Save as PDF" in print dialog</p></div>
         </div>
         <table class="w-full border-collapse text-xs">
           <thead><tr class="bg-slate-50"><th class="border px-2 py-1.5 text-left">Item / Description</th><th class="border px-2 py-1.5 text-center w-24">Quantity</th><th class="border px-2 py-1.5 text-left w-32">Status</th><th class="border px-2 py-1.5 text-left">Ordered Date / Time</th></tr></thead>
           <tbody>
             ${items.length ? items.map(item => {
               const stamp = item.status === 'Not Arrived'
-                ? (item.orderedDate ? `Ordered: ${item.orderedDate}${item.orderedTime ? ` · ${item.orderedTime}` : ''}` : '—')
-                : ([item.orderedDate, item.orderedTime].filter(Boolean).join(' · ') || '—');
+                ? (item.orderedDate ? `Ordered: ${item.orderedDate}${item.orderedTime ? ` Â· ${item.orderedTime}` : ''}` : 'â€”')
+                : ([item.orderedDate, item.orderedTime].filter(Boolean).join(' Â· ') || 'â€”');
               const parsedNotes = parseOrderNotesAndCaseQty(item.notes || '');
               const caseQty = Math.max(0, parseInt(item.caseQty, 10) || parsedNotes.caseQty || 0);
               const quantityText = caseQty > 0
@@ -4618,7 +4618,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
               <button type="button" onclick="openAddOrderItemModal()" ${canAdd ? '' : 'disabled'}
                 class="px-3.5 py-2 rounded-xl text-xs font-extrabold ${canAdd ? 'bg-sky-600 hover:bg-sky-500 text-white shadow-xs' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">+ Order Item</button>
             </div>
-            ${!canAdd ? `<div class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">It is Monday — adding items to a previous sheet is disabled. Use <strong>New Order Sheet</strong> to add items for the next Monday cycle.</div>` : ''}
+            ${!canAdd ? `<div class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">It is Monday â€” adding items to a previous sheet is disabled. Use <strong>New Order Sheet</strong> to add items for the next Monday cycle.</div>` : ''}
           </div>
           <div class="space-y-2">
             ${items.length ? items.map(item => {
@@ -4633,7 +4633,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
                       <span class="font-extrabold text-sm text-slate-900">${esc(item.name)}</span>
                       <span class="px-2 py-0.5 rounded bg-white/85 border border-slate-300 text-slate-800 text-[11px] font-bold">${getOrderQuantityLabel(item)}</span>
                     </div>
-                    ${showOrderedStamp ? `<div class="text-[11px] font-bold text-slate-800">Ordered: ${esc([item.orderedDate, item.orderedTime].filter(Boolean).join(' · '))}</div>` : ''}
+                    ${showOrderedStamp ? `<div class="text-[11px] font-bold text-slate-800">Ordered: ${esc([item.orderedDate, item.orderedTime].filter(Boolean).join(' Â· '))}</div>` : ''}
                     ${showNotArrivedStamp ? `<div class="text-[11px] font-bold text-red-950">Marked Ordered: ${esc(item.orderedDate)}</div>` : ''}
                     ${note ? `<div class="mt-1 text-[11px] text-slate-800 whitespace-pre-wrap break-words" onclick="event.stopPropagation()"><span class="font-bold">Note:</span> ${esc(note)}</div>` : ''}
                   </div>
@@ -4668,13 +4668,13 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
 
     function formatEventDate(dateValue, options = { month: 'short', day: 'numeric', year: 'numeric' }) {
       const date = parseEventDate(dateValue);
-      return date ? date.toLocaleDateString([], options) : '—';
+      return date ? date.toLocaleDateString([], options) : 'â€”';
     }
 
     function formatEventDateRange(event) {
       const start = formatEventDate(event.startDate);
       const end = formatEventDate(event.endDate);
-      return event.startDate === event.endDate ? start : `${start} – ${end}`;
+      return event.startDate === event.endDate ? start : `${start} â€“ ${end}`;
     }
 
     function getEventBalance(event) {
@@ -4788,7 +4788,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
               ${dayEvents.map(event => {
                 const inProgress = isEventInProgress(event, today);
                 const tone = inProgress ? `flash-light-green border-emerald-500 ${event.majorEvent ? 'ring-1 ring-yellow-400' : ''}` : event.majorEvent ? 'bg-yellow-100 border-yellow-300' : 'bg-sky-50 border-sky-200';
-                return `<button type="button" onclick="openEventDetailModal('${esc(event.id)}')" title="${esc(event.name)} · ${esc(event.coordinatorName)}" class="block w-full truncate rounded border px-1 py-0.5 text-left text-[9px] font-bold text-slate-800 ${tone}">${esc(event.name)}</button>`;
+                return `<button type="button" onclick="openEventDetailModal('${esc(event.id)}')" title="${esc(event.name)} Â· ${esc(event.coordinatorName)}" class="block w-full truncate rounded border px-1 py-0.5 text-left text-[9px] font-bold text-slate-800 ${tone}">${esc(event.name)}</button>`;
               }).join('')}
             </div>
           </div>`;
@@ -4796,11 +4796,11 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
       return `
         <section class="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs">
           <div class="mb-3 flex items-center justify-between gap-2">
-            <div><h2 class="text-sm font-extrabold text-slate-900">Pending Events · Calendar</h2><p class="text-[11px] text-slate-500">All scheduled events by date</p></div>
+            <div><h2 class="text-sm font-extrabold text-slate-900">Pending Events Â· Calendar</h2><p class="text-[11px] text-slate-500">All scheduled events by date</p></div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="changeEventsCalendarMonth(-1)" aria-label="Previous month" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50">‹</button>
+              <button type="button" onclick="changeEventsCalendarMonth(-1)" aria-label="Previous month" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50">â€¹</button>
               <span class="min-w-28 text-center text-xs font-bold text-slate-800">${esc(monthLabel)}</span>
-              <button type="button" onclick="changeEventsCalendarMonth(1)" aria-label="Next month" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50">›</button>
+              <button type="button" onclick="changeEventsCalendarMonth(1)" aria-label="Next month" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50">â€º</button>
             </div>
           </div>
           <div class="grid grid-cols-7 border-l border-slate-200">
@@ -5038,7 +5038,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
           <div class="rounded-lg bg-slate-50 p-2.5"><div class="font-bold text-slate-500">Phone</div><div class="mt-0.5 font-semibold text-slate-900">${event.coordinatorPhone ? `<a class="text-sky-700 underline" href="tel:${esc(event.coordinatorPhone)}">${esc(event.coordinatorPhone)}</a>` : 'Not provided'}</div></div>
           <div class="rounded-lg bg-slate-50 p-2.5"><div class="font-bold text-slate-500">Email</div><div class="mt-0.5 break-all font-semibold text-slate-900">${event.coordinatorEmail ? `<a class="text-sky-700 underline" href="mailto:${esc(event.coordinatorEmail)}">${esc(event.coordinatorEmail)}</a>` : 'Not provided'}</div></div>
           <div class="rounded-lg bg-slate-50 p-2.5"><div class="font-bold text-slate-500">Event Dates</div><div class="mt-0.5 font-semibold text-slate-900">${esc(formatEventDateRange(event))}</div></div>
-          <div class="rounded-lg bg-slate-50 p-2.5"><div class="font-bold text-slate-500">Expected / Actual Head Count</div><div class="mt-0.5 font-semibold text-slate-900">${event.expectedHeadCount ?? '—'} / ${event.actualHeadCount ?? '—'}</div></div>
+          <div class="rounded-lg bg-slate-50 p-2.5"><div class="font-bold text-slate-500">Expected / Actual Head Count</div><div class="mt-0.5 font-semibold text-slate-900">${event.expectedHeadCount ?? 'â€”'} / ${event.actualHeadCount ?? 'â€”'}</div></div>
           <div class="rounded-lg bg-slate-50 p-2.5"><div class="font-bold text-slate-500">Caterer</div><div class="mt-0.5 font-semibold text-slate-900">${esc(event.caterer || 'Not provided')}</div></div>
           <div class="rounded-lg bg-slate-50 p-2.5"><div class="font-bold text-slate-500">Event Space Booked</div><div class="mt-0.5 font-semibold text-slate-900">${esc(event.eventSpaceBooked || 'Not provided')}</div></div>
           <div class="rounded-lg bg-slate-50 p-2.5"><div class="font-bold text-slate-500">Total Due</div><div class="mt-0.5 font-semibold text-slate-900">${esc(formatEventMoney(event.totalDue))}</div></div>
@@ -5410,7 +5410,7 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
             ${SCHEDULE_DAYS.map(day => {
               const shift = row.days?.[day]?.shift || '';
               const background = getScheduleShiftCellBackground(shift);
-              return `<td class="border border-slate-400 px-1 py-1 text-center" style="background-color: ${background}">${esc(shift || '—')}</td>`;
+              return `<td class="border border-slate-400 px-1 py-1 text-center" style="background-color: ${background}">${esc(shift || 'â€”')}</td>`;
             }).join('')}
           </tr>
         `).join('') : `<tr><td colspan="${SCHEDULE_DAYS.length + 1}" class="border border-slate-400 px-2 py-3 text-center italic">No staff rows for this department.</td></tr>`;
@@ -5418,8 +5418,8 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
         return `
           <section class="schedule-print-page ${deptIndex < SCHEDULE_DEPARTMENTS.length - 1 ? 'schedule-page-break' : ''}">
             <div class="border-b-2 border-slate-900 pb-2 mb-3">
-              <h1 class="text-xl font-extrabold">Department Schedule — ${esc(dept.label)}</h1>
-              <p class="text-xs text-slate-600">Week of ${esc(week.weekStartDate)} · Printed ${esc(todayDateString())}</p>
+              <h1 class="text-xl font-extrabold">Department Schedule â€” ${esc(dept.label)}</h1>
+              <p class="text-xs text-slate-600">Week of ${esc(week.weekStartDate)} Â· Printed ${esc(todayDateString())}</p>
             </div>
             <table class="w-full border-collapse text-xs mb-4">
               <thead><tr class="bg-slate-200"><th class="border border-slate-400 px-1 py-1 text-left">Daily Summary</th>${dayHeaders}</tr></thead>
@@ -5645,7 +5645,7 @@ function getMaintLocationKey(ticket) {
         if (rm) {
           return {
             primary: `Room ${rm.number}`,
-            secondary: [rm.type, rm.location].filter(Boolean).join(' · ') || 'Guest Room',
+            secondary: [rm.type, rm.location].filter(Boolean).join(' Â· ') || 'Guest Room',
             isRoom: true,
             roomNumber: rm.number
           };
@@ -5690,7 +5690,7 @@ function getMaintLocationKey(ticket) {
           <span class="flex items-center gap-1.5 shrink-0">
             ${urgentCount ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold">${urgentCount} URGENT</span>` : ''}
             <span class="min-w-7 px-2 py-1 rounded-full bg-slate-900 text-white text-xs font-extrabold text-center">${group.tickets.length}</span>
-            <span class="text-slate-400 text-xs font-bold">›</span>
+            <span class="text-slate-400 text-xs font-bold">â€º</span>
           </span>
         </button>`;
     }
@@ -5723,7 +5723,7 @@ function getMaintLocationKey(ticket) {
             <label for="maintRoomSelect" class="block text-xs font-semibold text-slate-700 mb-1">Room <span class="text-red-600">*</span></label>
             <select id="maintRoomSelect" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
               <option value="">Select a room...</option>
-              ${sortedRooms.map(r => `<option value="${r.id}" ${prefillRoomId === r.id ? 'selected' : ''}>Room ${esc(r.number)}${r.type ? ` · ${esc(r.type)}` : ''}${r.location ? ` · ${esc(r.location)}` : ''}</option>`).join('')}
+              ${sortedRooms.map(r => `<option value="${r.id}" ${prefillRoomId === r.id ? 'selected' : ''}>Room ${esc(r.number)}${r.type ? ` Â· ${esc(r.type)}` : ''}${r.location ? ` Â· ${esc(r.location)}` : ''}</option>`).join('')}
             </select>
           </div>
           <div id="maintOtherLocWrap" class="${defaultLocType === 'location' ? '' : 'hidden'}">
@@ -5873,7 +5873,7 @@ function getMaintLocationKey(ticket) {
         const a = state.assignments.find(item => item.id === prefillAssignmentId);
         if (a) {
           const tag = `[Maint ${createdTicket.ticketNumber ? `#${createdTicket.ticketNumber} ` : ''}${title}]`;
-          a.note = a.note ? `${a.note} · ${tag}` : tag;
+          a.note = a.note ? `${a.note} Â· ${tag}` : tag;
           patchAssignmentRow(a, { note: a.note });
         }
       }
@@ -6017,7 +6017,7 @@ function getMaintLocationKey(ticket) {
           <div>
             <label for="maintUpdateRoom" class="block text-xs font-semibold text-slate-700 mb-1">Room / Location</label>
             <select id="maintUpdateRoom" onchange="document.getElementById('maintUpdateOtherLocation').classList.toggle('hidden', this.value !== '__other')" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-              ${sortedRooms.map(r => `<option value="${esc(r.id)}" ${selectedRoomId === r.id ? 'selected' : ''}>Room ${esc(r.number)}${r.type ? ` · ${esc(r.type)}` : ''}${r.location ? ` · ${esc(r.location)}` : ''}</option>`).join('')}
+              ${sortedRooms.map(r => `<option value="${esc(r.id)}" ${selectedRoomId === r.id ? 'selected' : ''}>Room ${esc(r.number)}${r.type ? ` Â· ${esc(r.type)}` : ''}${r.location ? ` Â· ${esc(r.location)}` : ''}</option>`).join('')}
               <option value="__other" ${selectedRoomId === '__other' ? 'selected' : ''}>Other location</option>
             </select>
             <input id="maintUpdateOtherLocation" type="text" value="${esc(selectedRoomId === '__other' ? t.locationLabel : '')}" placeholder="Location / area..."
@@ -6101,7 +6101,7 @@ function getMaintLocationKey(ticket) {
       const taskText = document.getElementById('maintUpdateTask')?.value.trim() || '';
       const existingNotes = String(t.notes || '').trim();
       const nextNotes = progressNote
-        ? [existingNotes, `${todayDateString()} ${nowTime()} · ${user?.name || 'Staff'}: ${progressNote}`].filter(Boolean).join('\n')
+        ? [existingNotes, `${todayDateString()} ${nowTime()} Â· ${user?.name || 'Staff'}: ${progressNote}`].filter(Boolean).join('\n')
         : t.notes || '';
       const urgent = Boolean(document.getElementById('maintUpdateUrgent')?.checked);
       const fields = {
@@ -6146,7 +6146,7 @@ function getMaintLocationKey(ticket) {
       const loc = getMaintLocationDisplay(t);
       openModal(`
         <div class="flex items-center justify-between border-b pb-2">
-          <h3 class="font-bold text-base text-emerald-800">Complete Ticket — ${esc(loc.primary)}</h3>
+          <h3 class="font-bold text-base text-emerald-800">Complete Ticket â€” ${esc(loc.primary)}</h3>
           <button type="button" onclick="closeModal()" class="text-slate-400 text-xl px-2">&times;</button>
         </div>
         <p class="text-xs font-semibold text-slate-700">${esc(t.title)}</p>
@@ -6266,7 +6266,7 @@ function getMaintLocationKey(ticket) {
                 ${urgent ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold uppercase">URGENT</span>` : ''}
                 ${dueToday ? `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold uppercase">DUE TODAY</span>` : ''}
                 ${isPastDue ? `<span class="px-2 py-0.5 rounded-full bg-red-700 text-white text-[10px] font-extrabold uppercase">${overdueDays} DAY${overdueDays === 1 ? '' : 'S'} PAST DUE</span>` : ''}
-                ${paused ? `<span class="px-2 py-0.5 rounded-full bg-blue-700 text-white text-[10px] font-extrabold uppercase">PAUSED${t.pausedBy ? ` · ${esc(t.pausedBy)}` : ''}</span>` : ''}
+                ${paused ? `<span class="px-2 py-0.5 rounded-full bg-blue-700 text-white text-[10px] font-extrabold uppercase">PAUSED${t.pausedBy ? ` Â· ${esc(t.pausedBy)}` : ''}</span>` : ''}
                 ${isComp ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase">Completed</span>` : ''}
               </div>
               ${ticketTasks.length ? `<div class="text-[11px] font-semibold ${openTicketTasks ? 'text-amber-800' : 'text-emerald-800'}">${openTicketTasks ? `${openTicketTasks} of ${ticketTasks.length} tasks remaining` : `All ${ticketTasks.length} tasks complete`}</div>` : ''}
@@ -6279,7 +6279,7 @@ function getMaintLocationKey(ticket) {
               </div>
               ${isComp && t.completionNote ? `<div class="mt-1.5 text-xs font-semibold text-emerald-950 bg-emerald-100/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">What was done: ${esc(t.completionNote)}</div>` : ''}
             </div>
-            <span class="text-slate-400 text-xs font-bold px-1">${expanded ? '▲' : '▼'}</span>
+            <span class="text-slate-400 text-xs font-bold px-1">${expanded ? 'â–²' : 'â–¼'}</span>
           </div>
 
           ${expanded ? `
@@ -6398,7 +6398,7 @@ function getMaintLocationKey(ticket) {
         return `
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <div><h2 class="text-base font-extrabold text-slate-900">Today's Maintenance</h2><p class="text-xs text-slate-500">${esc(todayDateString())} · ${openToday.length} Open · ${doneToday.length} Completed Today</p></div>
+              <div><h2 class="text-base font-extrabold text-slate-900">Today's Maintenance</h2><p class="text-xs text-slate-500">${esc(todayDateString())} Â· ${openToday.length} Open Â· ${doneToday.length} Completed Today</p></div>
               <button type="button" onclick="openCreateMaintTicketModal()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-xs">+ New Ticket</button>
             </div>
             <div class="space-y-2">
@@ -6451,7 +6451,7 @@ function getMaintLocationKey(ticket) {
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h2 class="text-base font-extrabold text-slate-900">Routine Maintenance</h2>
-                <p class="text-xs text-slate-500">${routineTickets.length} open routine ticket${routineTickets.length === 1 ? '' : 's'}${overdueCount ? ` · ${overdueCount} past due` : ''}</p>
+                <p class="text-xs text-slate-500">${routineTickets.length} open routine ticket${routineTickets.length === 1 ? '' : 's'}${overdueCount ? ` Â· ${overdueCount} past due` : ''}</p>
               </div>
               <button type="button" onclick="openCreateMaintTicketModal(null, null, true)" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-xs">+ Routine Ticket</button>
             </div>
@@ -6502,7 +6502,7 @@ function getMaintLocationKey(ticket) {
       if (toolsWrap) toolsWrap.classList.toggle('hidden', !(isSuperuser(user) || (canManageBoardAssignments(user) && ((canUseHousekeepingOps(user) && state.workspaceMode === 'housekeeping') || (state.workspaceMode === 'front_desk' && state.activeTab === 'fd_hk')))));
       const sub = document.getElementById('headerSubtitle');
       if (sub) {
-        sub.textContent = `${user.name} · ${user.role} · ${todayDateString()}`;
+        sub.textContent = `${user.name} Â· ${user.role} Â· ${todayDateString()}`;
       }
       const headerHubBtn = document.getElementById('headerHubBtn');
       if (headerHubBtn) headerHubBtn.classList.toggle('hidden', state.workspaceMode === 'hub');
@@ -6517,22 +6517,22 @@ function getMaintLocationKey(ticket) {
       const bar = document.getElementById('summaryBar');
       if (!bar) return;
       if (state.workspaceMode === 'hub') {
-        bar.innerHTML = `<span class="text-slate-300">Finial Ops Hub · Select a workspace below</span><span class="text-slate-400">${esc(user.role)}</span>`;
+        bar.innerHTML = `<span class="text-slate-300">Finial Ops Hub Â· Select a workspace below</span><span class="text-slate-400">${esc(user.role)}</span>`;
         return;
       }
       if (state.workspaceMode === 'orders') {
         const sheet = getActiveOrderSheet(), items = sheet?.items || [];
-        bar.innerHTML = `<span class="text-sky-300 font-semibold">Orders · Monday, ${esc(sheet?.mondayDate || '')}</span><span class="text-slate-300">${items.length} item${items.length === 1 ? '' : 's'}</span>`;
+        bar.innerHTML = `<span class="text-sky-300 font-semibold">Orders Â· Monday, ${esc(sheet?.mondayDate || '')}</span><span class="text-slate-300">${items.length} item${items.length === 1 ? '' : 's'}</span>`;
         return;
       }
       if (state.workspaceMode === 'events') {
         const activeEvents = (state.events || []).filter(event => !event.cancelledAt);
-        bar.innerHTML = `<span class="text-amber-300 font-semibold">Events · ${activeEvents.length} scheduled</span><span class="text-slate-300">${esc(user.role)}</span>`;
+        bar.innerHTML = `<span class="text-amber-300 font-semibold">Events Â· ${activeEvents.length} scheduled</span><span class="text-slate-300">${esc(user.role)}</span>`;
         return;
       }
       if (state.workspaceMode === 'schedule') {
         const week = getActiveScheduleWeek();
-        bar.innerHTML = `<span class="text-indigo-300 font-semibold">Schedule · Sun ${esc(week?.weekStartDate || '')}</span><span class="text-slate-300">${isSuperuser(user) ? 'Superuser Edit' : 'View Only'}</span>`;
+        bar.innerHTML = `<span class="text-indigo-300 font-semibold">Schedule Â· Sun ${esc(week?.weekStartDate || '')}</span><span class="text-slate-300">${isSuperuser(user) ? 'Superuser Edit' : 'View Only'}</span>`;
         return;
       }
       if (state.workspaceMode === 'property') {
@@ -6705,7 +6705,7 @@ function getMaintLocationKey(ticket) {
             <button type="button" onclick="handleOpenManageProperty()" ${superAllowed ? '' : 'disabled'}
               class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-sm shadow-xs flex items-center justify-between transition ${superAllowed ? 'bg-blue-600 hover:bg-blue-500 text-white cursor-pointer' : 'bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed'}">
               <span>Manage Property</span>
-              <span class="text-xs font-bold">${superAllowed ? 'Superuser · Rooms & Staff →' : 'Superuser Only'}</span>
+              <span class="text-xs font-bold">${superAllowed ? 'Superuser Â· Rooms & Staff â†’' : 'Superuser Only'}</span>
             </button>
           </div>
         </div>
@@ -6748,12 +6748,12 @@ function getMaintLocationKey(ticket) {
       const displayStatus = !isTurn && a.status === 'DUE' ? 'O/D' : (a.status || (isTurn ? 'V/D' : 'O/D'));
       const lcoBadge = a.status === 'LCO' ? (a.lcoTime ? `LCO ${a.lcoTime}` : 'LCO') : '';
       if (isOOORoom(a)) {
-        const heldBadge = isRolledRoom(a) ? 'ROLLED · OOO' : 'OOO';
-        return { lineClass: 'bg-zinc-100 border-zinc-400', badgeClass: 'bg-zinc-800 text-white', badgeText: lcoBadge ? `${heldBadge} · ${lcoBadge}` : heldBadge };
+        const heldBadge = isRolledRoom(a) ? 'ROLLED Â· OOO' : 'OOO';
+        return { lineClass: 'bg-zinc-100 border-zinc-400', badgeClass: 'bg-zinc-800 text-white', badgeText: lcoBadge ? `${heldBadge} Â· ${lcoBadge}` : heldBadge };
       }
       if (isRolledRoom(a)) {
         const rolledBadge = a.rolledFromStatus ? `ROLLED (${a.rolledFromStatus})` : 'ROLLED';
-        return { lineClass: 'bg-slate-100 border-slate-300', badgeClass: 'bg-slate-600 text-white', badgeText: lcoBadge ? `${rolledBadge} · ${lcoBadge}` : rolledBadge };
+        return { lineClass: 'bg-slate-100 border-slate-300', badgeClass: 'bg-slate-600 text-white', badgeText: lcoBadge ? `${rolledBadge} Â· ${lcoBadge}` : rolledBadge };
       }
       if (emphasizeDeepClean && isDeepCleanPinkHighlight(a)) return { lineClass: 'bg-pink-100 border-pink-300', badgeClass: 'bg-pink-600 text-white', badgeText: displayStatus };
       if (a.rejected) return { lineClass: 'flash-red border-red-400', badgeClass: 'bg-red-600 text-white', badgeText: 'REJECTED' };
@@ -6785,7 +6785,7 @@ function getMaintLocationKey(ticket) {
       const openTasksCount = (a.tasks || []).filter(t => !t.done).length, totalTasksCount = (a.tasks || []).length;
       const assigneeName = a.assignedTo ? (getUser(a.assignedTo)?.name || 'Assigned') : 'Unassigned';
       const priorityTags = [];
-      if (hasEffectivePriority(a)) priorityTags.push('★ Priority');
+      if (hasEffectivePriority(a)) priorityTags.push('â˜… Priority');
       if (a.vip) priorityTags.push('VIP');
       if (a.deepClean) priorityTags.push('Deep Clean');
       const otherTags = [];
@@ -6818,7 +6818,7 @@ function getMaintLocationKey(ticket) {
             <div class="flex items-center gap-2 shrink-0">
               ${showAssigneeInline ? `<span class="text-[11px] font-bold ${a.assignedTo ? 'text-slate-700' : 'text-red-700'}">${esc(assigneeName)}</span>` : ''}
               ${showCompletedStamp && (a.viAt || a.vcAt || a.dndVerifiedAt || a.nsVerifiedAt) ? `<span class="text-[11px] font-semibold text-slate-600">${esc(a.viAt || a.vcAt || a.dndVerifiedAt || a.nsVerifiedAt)}</span>` : ''}
-              ${allowExpand ? `<span class="text-slate-500 text-xs font-bold">${expanded ? '▲' : '▼'}</span>` : ''}
+              ${allowExpand ? `<span class="text-slate-500 text-xs font-bold">${expanded ? 'â–²' : 'â–¼'}</span>` : ''}
             </div>
           </div>
           ${expanded ? renderExpandedRoomControls(a) : ''}
@@ -6859,7 +6859,7 @@ function getMaintLocationKey(ticket) {
       return `
         <div class="px-3 pb-3 pt-2 border-t border-slate-200/80 bg-white/75 rounded-b-xl space-y-2.5 text-xs" onclick="event.stopPropagation()">
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-            <div>${room?.location ? `Location: <strong>${esc(room.location)}</strong> · ` : ''}Section: <strong>${esc(a.sectionType)}</strong>${a.cleanedBy ? ` · Cleaned: <strong>${esc(a.cleanedBy)}</strong>${a.vcAt ? ` (${esc(a.vcAt)})` : ''}` : ''}${a.inspectedBy ? ` · Inspected: <strong>${esc(a.inspectedBy)}</strong>${a.viAt ? ` (${esc(a.viAt)})` : ''}` : ''}</div>
+            <div>${room?.location ? `Location: <strong>${esc(room.location)}</strong> Â· ` : ''}Section: <strong>${esc(a.sectionType)}</strong>${a.cleanedBy ? ` Â· Cleaned: <strong>${esc(a.cleanedBy)}</strong>${a.vcAt ? ` (${esc(a.vcAt)})` : ''}` : ''}${a.inspectedBy ? ` Â· Inspected: <strong>${esc(a.inspectedBy)}</strong>${a.viAt ? ` (${esc(a.viAt)})` : ''}` : ''}</div>
             ${canManage ? `<button type="button" onclick="deleteAssignment('${a.id}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[11px] font-bold">Delete</button>` : ''}
           </div>
           ${canManage ? `
@@ -6873,7 +6873,7 @@ function getMaintLocationKey(ticket) {
           ${canEditFlags || canToggleSheets ? `
             <div class="flex flex-wrap gap-1.5">
               ${canEditFlags && isTurn ? `
-                <button type="button" onclick="togglePriority('${a.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${hasEffectivePriority(a) ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-white text-slate-700 border-slate-300'}">★ Priority</button>
+                <button type="button" onclick="togglePriority('${a.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${hasEffectivePriority(a) ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-white text-slate-700 border-slate-300'}">â˜… Priority</button>
                 <button type="button" onclick="toggleVIP('${a.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${a.vip ? 'bg-amber-500 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-300'}">VIP</button>
                 <button type="button" onclick="toggleDeepClean('${a.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${a.deepClean ? 'bg-pink-600 text-white border-pink-700' : 'bg-white text-slate-700 border-slate-300'}">Deep Clean</button>
               ` : ''}
@@ -7056,7 +7056,7 @@ function getMaintLocationKey(ticket) {
       const inspectedTurnovers = state.assignments.filter(a => a.sectionType === 'Turnover' && !isHeldRoom(a) && (a.inspectorCompleted || a.status === 'V/I')).sort(compareRoomNumOnly);
       const completedStayovers = state.assignments.filter(a => a.sectionType === 'Stayover' && !isHeldRoom(a) && isStayoverCompletedAllViews(a)).sort(compareRoomNumOnly);
       const doneStandalone = state.standaloneTasks.filter(t => t.done);
-      return `<div class="space-y-4"><div class="space-y-2"><h2 class="text-base font-extrabold text-slate-900">Inspected / Completed Turnovers (${inspectedTurnovers.length})</h2>${inspectedTurnovers.length ? `<div class="space-y-2">${inspectedTurnovers.map(a => renderCompactRoomRow(a, { allowExpand: true, showAssigneeInline: true, showCompletedStamp: true })).join('')}</div>` : `<div class="bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center text-xs text-slate-400">No inspected turnovers yet.</div>`}</div><div class="space-y-2"><h2 class="text-base font-extrabold text-slate-900">Completed Stayovers (${completedStayovers.length})</h2>${completedStayovers.length ? `<div class="space-y-2">${completedStayovers.map(a => renderCompactRoomRow(a, { allowExpand: true, showAssigneeInline: true, showCompletedStamp: true })).join('')}</div>` : `<div class="bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center text-xs text-slate-400">No completed stayovers yet.</div>`}</div>${doneStandalone.length ? `<div class="space-y-2"><h3 class="text-sm font-extrabold text-slate-800">Completed General Tasks (${doneStandalone.length})</h3>${doneStandalone.map(t => `<div class="flex items-center justify-between bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2 text-xs"><span class="line-through text-slate-600 font-medium">${esc(t.title)}</span><span class="text-emerald-700 font-bold">${esc(t.completedBy || '')}${t.completedAt ? ` · ${esc(t.completedAt)}` : ''}</span></div>`).join('')}</div>` : ''}</div>`;
+      return `<div class="space-y-4"><div class="space-y-2"><h2 class="text-base font-extrabold text-slate-900">Inspected / Completed Turnovers (${inspectedTurnovers.length})</h2>${inspectedTurnovers.length ? `<div class="space-y-2">${inspectedTurnovers.map(a => renderCompactRoomRow(a, { allowExpand: true, showAssigneeInline: true, showCompletedStamp: true })).join('')}</div>` : `<div class="bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center text-xs text-slate-400">No inspected turnovers yet.</div>`}</div><div class="space-y-2"><h2 class="text-base font-extrabold text-slate-900">Completed Stayovers (${completedStayovers.length})</h2>${completedStayovers.length ? `<div class="space-y-2">${completedStayovers.map(a => renderCompactRoomRow(a, { allowExpand: true, showAssigneeInline: true, showCompletedStamp: true })).join('')}</div>` : `<div class="bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center text-xs text-slate-400">No completed stayovers yet.</div>`}</div>${doneStandalone.length ? `<div class="space-y-2"><h3 class="text-sm font-extrabold text-slate-800">Completed General Tasks (${doneStandalone.length})</h3>${doneStandalone.map(t => `<div class="flex items-center justify-between bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2 text-xs"><span class="line-through text-slate-600 font-medium">${esc(t.title)}</span><span class="text-emerald-700 font-bold">${esc(t.completedBy || '')}${t.completedAt ? ` Â· ${esc(t.completedAt)}` : ''}</span></div>`).join('')}</div>` : ''}</div>`;
     }
 
     function renderManagePropertyView() {
@@ -7076,7 +7076,7 @@ function getMaintLocationKey(ticket) {
           <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs space-y-2.5">
             <div class="flex items-center justify-between"><div><h3 class="text-sm font-extrabold text-slate-900">Master Room Roster (${sortedRooms.length})</h3><p class="text-[11px] text-slate-500">Rooms added here appear in the Assign Room dropdown.</p></div><button type="button" onclick="openMasterRoomModal()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">+ Add Room</button></div>
             <div class="space-y-1.5">
-              ${sortedRooms.length ? sortedRooms.map(r => `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs"><div class="min-w-0"><span class="font-extrabold text-slate-900">${esc(r.number)}</span><span class="text-slate-600 ml-1.5">${esc(r.type)}</span>${r.showerCurtain ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-white border border-slate-300 text-black text-[10px] font-extrabold">Shower Curtain</span>` : ''}${r.location ? `<span class="text-slate-500 ml-1.5">· ${esc(r.location)}</span>` : ''}${r.priorityRoom ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-bold">★ Priority</span>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="openMasterRoomModal('${r.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold">Edit</button><button type="button" onclick="deleteMasterRoom('${r.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold">Delete</button></div></div>`).join('') : `<div class="text-center text-xs text-slate-400 py-4 border border-dashed border-slate-200 rounded-xl">No rooms in Master Room Roster yet.</div>`}
+              ${sortedRooms.length ? sortedRooms.map(r => `<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs"><div class="min-w-0"><span class="font-extrabold text-slate-900">${esc(r.number)}</span><span class="text-slate-600 ml-1.5">${esc(r.type)}</span>${r.showerCurtain ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-white border border-slate-300 text-black text-[10px] font-extrabold">Shower Curtain</span>` : ''}${r.location ? `<span class="text-slate-500 ml-1.5">Â· ${esc(r.location)}</span>` : ''}${r.priorityRoom ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-bold">â˜… Priority</span>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="openMasterRoomModal('${r.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold">Edit</button><button type="button" onclick="deleteMasterRoom('${r.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold">Delete</button></div></div>`).join('') : `<div class="text-center text-xs text-slate-400 py-4 border border-dashed border-slate-200 rounded-xl">No rooms in Master Room Roster yet.</div>`}
             </div>
           </div>
         </div>`;
@@ -7092,21 +7092,21 @@ function getMaintLocationKey(ticket) {
       ];
       const reportRows = reportGroups.map(group => {
         const rows = group.assignments.sort(compareRoomNumOnly).map(a => {
-          const room = getRoom(a.roomId), cleaner = a.cleanedBy || (a.assignedTo ? getUser(a.assignedTo)?.name : '') || '—';
+          const room = getRoom(a.roomId), cleaner = a.cleanedBy || (a.assignedTo ? getUser(a.assignedTo)?.name : '') || 'â€”';
           const statusLabel = isOOORoom(a)
             ? 'OOO'
             : (a.sectionType === 'Stayover' && a.status === 'DUE'
               ? 'O/D'
-              : (a.status === 'LCO' && a.lcoTime ? `LCO (${a.lcoTime})` : (a.status || (a.sectionType === 'Stayover' ? 'O/D' : '—'))));
+              : (a.status === 'LCO' && a.lcoTime ? `LCO (${a.lcoTime})` : (a.status || (a.sectionType === 'Stayover' ? 'O/D' : 'â€”'))));
           const reportTasks = (a.tasks || []).filter(t => !t.rejectionTask);
           const taskSummary = reportTasks.length ? `Tasks: ${reportTasks.map(t => `${t.done ? '[x]' : '[ ]'} ${t.text}`).join('; ')}` : '';
           const noteSummary = [a.rejected && a.rejectedReason ? `Rejected: ${a.rejectedReason}` : '', a.note || '', taskSummary].filter(Boolean).join(' | ');
-          return `<tr><td class="border px-2 py-1 font-bold">${esc(room?.number || '')}</td><td class="border px-2 py-1">${esc(room?.type || '')}</td><td class="border px-2 py-1">${esc(a.sectionType)}</td><td class="border px-2 py-1 font-semibold">${esc(statusLabel)}</td><td class="border px-2 py-1">${esc(cleaner)}</td><td class="border px-2 py-1">${esc(a.inspectedBy || '—')}</td><td class="border px-2 py-1">${esc(noteSummary || '—')}</td></tr>`;
+          return `<tr><td class="border px-2 py-1 font-bold">${esc(room?.number || '')}</td><td class="border px-2 py-1">${esc(room?.type || '')}</td><td class="border px-2 py-1">${esc(a.sectionType)}</td><td class="border px-2 py-1 font-semibold">${esc(statusLabel)}</td><td class="border px-2 py-1">${esc(cleaner)}</td><td class="border px-2 py-1">${esc(a.inspectedBy || 'â€”')}</td><td class="border px-2 py-1">${esc(noteSummary || 'â€”')}</td></tr>`;
         }).join('');
         return `<tr><th colspan="7" class="border bg-slate-200 px-2 py-1 text-left font-extrabold">${esc(group.label)}</th></tr>${rows || `<tr><td colspan="7" class="border px-2 py-1 text-slate-500 italic">No ${esc(group.label.toLocaleLowerCase())}.</td></tr>`}`;
       }).join('');
       document.getElementById('printReport').innerHTML = `
-        <div class="border-b-2 border-slate-900 pb-2 mb-3"><h1 class="text-xl font-bold">Finial Ops — End of Day Report</h1><p class="text-xs text-slate-600">${esc(todayDateString())} · Generated by ${esc(getCurrentUser().name)}</p></div>
+        <div class="border-b-2 border-slate-900 pb-2 mb-3"><h1 class="text-xl font-bold">Finial Ops â€” End of Day Report</h1><p class="text-xs text-slate-600">${esc(todayDateString())} Â· Generated by ${esc(getCurrentUser().name)}</p></div>
         <table class="w-full border-collapse text-xs"><thead><tr class="bg-slate-50"><th class="border px-2 py-1 text-left">Room</th><th class="border px-2 py-1 text-left">Type</th><th class="border px-2 py-1 text-left">Section</th><th class="border px-2 py-1 text-left">Status</th><th class="border px-2 py-1 text-left">Cleaner</th><th class="border px-2 py-1 text-left">Inspector</th><th class="border px-2 py-1 text-left">Note / Tasks</th></tr></thead><tbody>
           ${reportRows}
         </tbody></table>`;
