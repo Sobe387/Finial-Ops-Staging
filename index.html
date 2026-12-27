@@ -2981,8 +2981,9 @@ function getActiveUsers() { const a = state.users.filter(u => u.active !== false
     async function clearDay() {
       if (!canManageBoardAssignments()) return;
       if (!confirm('Clear Day? This will unassign all rooms and tasks and reset statuses for a fresh day.')) return;
-      const client = initSupabaseClient();
+      const client = initStaffAuthClient();
       if (client) {
+        if (!currentAuthStaffId) { showToast('Sign in to clear the day.'); return; }
         const { data: newEpoch, error } = await client.rpc('clear_board_day');
         if (error) { showToast('Could not clear day on server'); return; }
         state.boardEpoch = Number(newEpoch) || (Number(state.boardEpoch) + 1);
